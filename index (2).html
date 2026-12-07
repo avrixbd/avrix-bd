@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>AVRIX BD — Wear Your Style</title>
+<style>
+:root{--ink:#111;--muted:#777;--soft:#f2f2f2;--line:#e8e8e8;--red:#c2432f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #2438e0;outline-offset:2px}
+.topbar{height:34px;background:#111;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 5%;font-size:12px;font-weight:600}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:10}
+.logo{font-size:34px;font-weight:900;letter-spacing:-2px;font-style:italic;line-height:.85}
+.logo small{display:block;font-size:9px;letter-spacing:2px;font-style:normal;text-align:center;margin-top:6px}
+.links{display:flex;gap:28px;align-items:center;font-size:14px;font-weight:700}
+.links a:hover{opacity:.55}
+.nav-actions{display:flex;gap:14px;align-items:center}
+.iconbtn{border:0;background:none;font-size:22px;padding:4px;position:relative}
+.badge{background:#111;color:#fff;border-radius:50%;font-size:10px;min-width:17px;height:17px;line-height:17px;text-align:center;position:absolute;top:-2px;right:-6px}
+.menu{display:none}
+.hero{min-height:470px;background:linear-gradient(90deg,rgba(238,238,238,.98) 0%,rgba(238,238,238,.9) 43%,rgba(0,0,0,.05) 100%),url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1800&q=85') center 38%/cover;display:flex;align-items:center;padding:55px 9%}
+.hero-copy{max-width:520px}
+.eyebrow{display:inline-block;background:#111;color:#fff;padding:7px 13px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:.7px}
+.hero h1{font-size:clamp(54px,8vw,94px);line-height:.86;letter-spacing:-5px;margin:20px 0 8px;font-weight:900}
+.hero h2{font-size:clamp(22px,3vw,34px);margin:0 0 14px;letter-spacing:-1px}
+.hero p{font-size:17px;line-height:1.5;max-width:330px;color:#333;margin:0 0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#111;color:#fff;border:1px solid #111;padding:13px 23px;border-radius:30px;font-weight:700;font-size:14px;transition:.2s}
+.btn:hover{background:#444}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.full{width:100%;border-radius:8px}
+.btn.line{background:#fff;color:#111}
+.btn.line:hover{background:#f2f2f2}
+.categories{margin:18px auto 38px;max-width:1400px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));background:#f1f1f1;border-radius:13px;overflow:hidden;width:calc(100% - 44px)}
+.cat{display:flex;align-items:center;justify-content:center;gap:15px;padding:18px 10px;border:0;border-right:1px solid #c8c8c8;background:none;font-weight:800}
+.cat:last-child{border:0}
+.cat img{width:66px;height:78px;object-fit:cover;mix-blend-mode:multiply;border-radius:6px}
+.cat:hover,.cat.on{background:#e2e2e2}
+.section{max-width:1400px;margin:0 auto;padding:0 24px 44px}
+.section-head{text-align:center;margin:0 0 24px;position:relative}
+.kicker{font-size:12px;font-weight:800;letter-spacing:1.5px;color:#666}
+.section-head h2{font-size:34px;margin:7px 0 0;letter-spacing:-1px}
+.viewall{position:absolute;right:0;bottom:0}
+#search{display:block;width:100%;max-width:360px;margin:0 auto 20px;padding:12px 15px;border:1px solid #ddd;border-radius:25px;font:inherit}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.product{min-width:0}
+.photo{height:310px;background:#f1f1f1;border-radius:12px;position:relative;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.product:hover .photo img{transform:scale(1.04)}
+.tag{position:absolute;top:12px;left:12px;background:#111;color:#fff;border-radius:20px;padding:5px 10px;font-size:11px;font-weight:700}
+.tag.sold{background:var(--red)}
+.heart{position:absolute;right:12px;top:10px;background:#fff;border:0;border-radius:50%;width:31px;height:31px;font-size:18px}
+.product h3{font-size:15px;margin:12px 2px 4px}
+.meta{font-size:12px;color:var(--muted);margin:0 2px 6px}
+.price{font-weight:800;margin:0 2px 11px}
+.old{color:#999;text-decoration:line-through;font-size:12px;font-weight:400;margin-left:7px}
+.add{width:100%;border:0;background:#111;color:#fff;border-radius:7px;padding:11px;font-weight:700}
+.add:hover:not(:disabled){background:#444}
+.add:disabled{opacity:.4;cursor:not-allowed}
+.msg{text-align:center;color:var(--muted);padding:30px 0}
+.promos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 auto 28px;max-width:1400px;padding:0 24px}
+.promo{min-height:185px;border-radius:12px;padding:26px;color:#fff;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1000&q=80') center/cover}
+.promo.light{color:#111;background:linear-gradient(90deg,rgba(240,240,240,.96),rgba(240,240,240,.12)),url('https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1000&q=80') center/cover}
+.promo h2{font-size:32px;margin:0 0 5px}
+.promo p{margin:0 0 15px}
+.promo .btn{padding:10px 17px;font-size:12px}
+.benefits{background:#f0f0f0;padding:22px 5%;display:grid;grid-template-columns:repeat(4,1fr);gap:15px;text-align:center}
+.benefit strong{display:block;font-size:14px}
+.benefit span{font-size:12px;color:#666}
+footer{background:#111;color:#fff;padding:42px 5% 18px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:35px}
+.footer-logo{font-size:39px;font-weight:900;font-style:italic;letter-spacing:-2px}
+.footer-logo small{display:block;font-size:9px;letter-spacing:2px;font-style:normal}
+.footer-col h4{margin:0 0 15px}
+.footer-col a{display:block;color:#ccc;font-size:13px;margin:9px 0}
+.footer-col p,footer p{color:#ccc;font-size:13px;line-height:1.6}
+.subscribe{display:flex;margin-top:12px}
+.subscribe input{min-width:0;width:100%;padding:11px;border:1px solid #777;background:transparent;color:#fff}
+.subscribe button{border:0;padding:0 14px;font-weight:800}
+.copyright{border-top:1px solid #444;margin-top:30px;padding-top:16px;display:flex;justify-content:space-between;color:#ccc;font-size:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 20px;border-radius:30px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:100}
+.toast.show{opacity:1}
+/* dialogs */
+dialog{border:0;border-radius:14px;padding:0;width:min(560px,94vw);max-height:92vh;overflow:auto;color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog[open]{animation:pop .2s ease-out}
+@keyframes pop{from{transform:translateY(14px);opacity:0}}
+.dlg{padding:22px}
+.dlg h2{margin:0 0 6px;font-size:22px}
+.x{float:right;background:none;border:0;font-size:24px;line-height:1;color:#555}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pm .pimg{aspect-ratio:4/5;background:#f1f1f1;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
+.pm .pimg img{width:100%;height:100%;object-fit:cover}
+.opt{margin-top:14px}
+.opt b{font-size:13px}
+.opt .sel{font-size:13px;color:var(--muted);font-weight:400}
+.sw,.sz{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px}
+.sw button{width:30px;height:30px;border-radius:50%;border:1px solid #ccc;padding:0;box-shadow:inset 0 0 0 2px #fff}
+.sw button[aria-pressed=true]{outline:2px solid #111;outline-offset:2px}
+.sz button{min-width:44px;padding:8px 12px;border:1px solid #ccc;background:#fff;border-radius:8px;font-weight:700}
+.sz button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:32px;height:32px;border:1px solid #ccc;background:#f6f6f6;border-radius:6px}
+.desc{font-size:14px;color:#444;line-height:1.5;margin:10px 0 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .thumb{width:54px;height:66px;border-radius:6px;background:#f1f1f1;object-fit:cover;flex:none}
+.row .t{flex:1;min-width:0;font-size:14px}
+.row .t small{display:block;color:var(--muted)}
+.tot{display:flex;justify-content:space-between;padding:5px 0}
+.tot.big{font-weight:800;font-size:18px}
+.note{font-size:12px;color:var(--muted)}
+label{display:block;margin-top:12px;font-size:14px;color:#555}
+.dlg input,.dlg textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #ccc;border-radius:8px;margin-top:4px;background:#fff}
+.err{color:var(--red);margin-top:10px;font-size:14px}
+@media(max-width:800px){
+.topbar{font-size:10px;padding:0 3%}
+.topbar span:nth-child(2){display:none}
+.nav{height:65px;padding:0 4%}
+.logo{font-size:29px}
+.links{display:none}
+.links.mobile-open{display:flex;position:absolute;top:65px;left:0;right:0;background:#fff;padding:18px 22px;flex-direction:column;gap:17px;box-shadow:0 8px 15px #0001}
+.menu{display:block}
+.hero{min-height:440px;padding:38px 7%;background-position:58% center}
+.hero-copy{max-width:65%}
+.hero h1{letter-spacing:-3px}
+.hero p{font-size:14px}
+.categories{grid-template-columns:repeat(2,1fr);width:calc(100% - 24px);margin:12px 12px 30px}
+.cat{padding:12px 6px;border-bottom:1px solid #ccc;font-size:13px}
+.cat img{width:48px;height:58px}
+.section{padding:0 13px 32px}
+.section-head h2{font-size:27px}
+.viewall{position:static;margin-top:12px}
+.products{grid-template-columns:repeat(2,1fr);gap:17px 12px}
+.photo{height:clamp(175px,52vw,300px)}
+.product h3{font-size:13px}
+.add{font-size:12px;padding:10px 5px}
+.promos{grid-template-columns:1fr;padding:0 13px;gap:12px}
+.promo{min-height:160px}
+.benefits{grid-template-columns:repeat(2,1fr);padding:20px 4%}
+.footer-grid{grid-template-columns:1fr 1fr;gap:25px}
+.copyright{gap:10px;flex-direction:column;text-align:center}
+.pm{grid-template-columns:1fr}
+.pm .pimg{aspect-ratio:1/1}
+dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:16px 16px 0 0}
+}
+@media(max-width:420px){
+.topbar{height:30px}
+.hero{min-height:390px;background-position:60% center}
+.hero-copy{max-width:72%}
+.hero h1{font-size:49px}
+.hero h2{font-size:20px}
+.hero p{font-size:13px}
+.footer-logo{font-size:31px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}dialog[open]{animation:none}.photo img{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+<span>🚚 Free Shipping on Order Over ৳1500</span>
+<span>Cash on Delivery Available</span>
+<span>Nationwide Delivery</span>
+</div>
+
+<header class="nav">
+<button class="iconbtn menu" aria-label="Menu" id="menuBtn">☰</button>
+<a class="logo" href="#top">AVRIX BD<small>WEAR YOUR STYLE</small></a>
+<nav class="links" id="links">
+<a href="#top">Home</a>
+<a href="#products">Shop</a>
+<a href="#categories">Categories</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+<div class="nav-actions">
+<button class="iconbtn" aria-label="Search" id="searchBtn">⌕</button>
+<button class="iconbtn" aria-label="Open cart" id="openCart">🛒<span class="badge" id="count">0</span></button>
+</div>
+</header>
+
+<section class="hero" id="top">
+<div class="hero-copy">
+<span class="eyebrow">PREMIUM FASHION BRAND</span>
+<h1>AVRIX BD</h1>
+<h2>WEAR YOUR STYLE</h2>
+<p>Upgrade Your Look with Premium Quality Clothing.</p>
+<a class="btn" href="#products">Shop Now　→</a>
+</div>
+</section>
+
+<section class="categories" id="categories" aria-label="Categories"></section>
+
+<section class="section" id="products">
+<div class="section-head">
+<div class="kicker">—　OUR COLLECTION　—</div>
+<h2 id="listTitle">Featured Products</h2>
+<button class="btn viewall" id="viewAll">View All　→</button>
+</div>
+<input id="search" type="search" aria-label="Search products" placeholder="Search products...">
+<div class="products" id="grid"></div>
+<p class="msg" id="msg">Loading products…</p>
+</section>
+
+<section class="promos">
+<div class="promo">
+<h2>UP TO<br>50% OFF</h2>
+<p>On Selected Items</p>
+<a class="btn" href="#products">Shop Now　→</a>
+</div>
+<div class="promo light">
+<h2>New Arrivals</h2>
+<p>Be the First to Wear What's New</p>
+<a class="btn" href="#products">Shop Now　→</a>
+</div>
+</section>
+
+<section class="benefits" id="about">
+<div class="benefit">🛡️<strong>Secure Ordering</strong><span>Pay on delivery</span></div>
+<div class="benefit">🎧<strong>Order Support</strong><span>We call to confirm</span></div>
+<div class="benefit">↺<strong>Easy Return</strong><span>7 Days Return</span></div>
+<div class="benefit">🚚<strong>Fast Delivery</strong><span>Across Bangladesh</span></div>
+</section>
+
+<footer id="contact">
+<div class="footer-grid">
+<div>
+<div class="footer-logo">AVRIX BD<small>WEAR YOUR STYLE</small></div>
+<p>Premium clothing brand for the modern generation.</p>
+</div>
+<div class="footer-col">
+<h4>Quick Links</h4>
+<a href="#top">Home</a><a href="#products">Shop</a><a href="#categories">Categories</a><a href="#about">About</a><a href="#contact">Contact</a>
+</div>
+<div class="footer-col">
+<h4>Customer Service</h4>
+<a href="#about">Return Policy</a><a href="#about">Payment: Cash on Delivery</a><a href="#about">Delivery Across Bangladesh</a>
+</div>
+<div class="footer-col">
+<h4>Get Updates</h4>
+<form class="subscribe" id="subForm">
+<input type="email" placeholder="Your Email Address" aria-label="Email address" required>
+<button aria-label="Subscribe">➜</button>
+</form>
+</div>
+</div>
+<div class="copyright">
+<span>© 2026 AVRIX BD. All Rights Reserved.</span>
+<span>Made with ♥ in Bangladesh</span>
+</div>
+</footer>
+
+<dialog id="prodDlg" aria-label="Product details"><div class="dlg" id="prodBody"></div></dialog>
+<dialog id="cartDlg" aria-label="Cart"><div class="dlg">
+<button class="x" id="closeCart" aria-label="Close cart">×</button>
+<h2>Your Cart</h2>
+<div id="cartBody"></div>
+</div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// ===== Put your Supabase details here =====
+const SUPABASE_URL = "YOUR_PROJECT_URL";      // e.g. https://xxxx.supabase.co
+const SUPABASE_KEY = "YOUR_PUBLISHABLE_KEY";  // starts with sb_publishable_
+const DELIVERY_FEE = 80;          // delivery charge in taka
+const FREE_SHIPPING_OVER = 1500;  // free delivery above this subtotal (0 = never free)
+// ==========================================
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
+const tk = n => '৳' + Number(n).toLocaleString('en-US');
+const list = x => Array.isArray(x) ? x.map(v => String(v).trim()).filter(Boolean) : String(x || '').split(',').map(v => v.trim()).filter(Boolean);
+function swatch(c){ const [n, h] = c.split(':'); const css = (h || n).trim(); return {name: n.trim(), css: (window.CSS && CSS.supports('color', css)) ? css : '#999'}; }
+function notify(m){ const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(notify.t); notify.t = setTimeout(() => t.classList.remove('show'), 2200); }
+async function api(path){
+  const r = await fetch(SUPABASE_URL + '/rest/v1/' + path, {headers:{apikey:SUPABASE_KEY}});
+  if(!r.ok) throw new Error(r.status);
+  return r.json();
+}
+
+let products = [], cats = [], active = 'all', q = '';
+let wish = new Set(); try{ wish = new Set(JSON.parse(localStorage.getItem('avrix_wish') || '[]')); }catch(e){}
+let cart = []; try{ cart = JSON.parse(localStorage.getItem('avrix_cart2') || '[]'); if(!Array.isArray(cart)) cart = []; }catch(e){ cart = []; }
+const byId = id => products.find(p => String(p.id) === String(id));
+
+// ---------- shop ----------
+function renderCats(){
+  $('categories').innerHTML = cats.map(c => {
+    const first = products.find(p => String(p.category_id) === String(c.id) && safeUrl(p.image_url));
+    return `<button class="cat${String(c.id)===active?' on':''}" data-cat="${esc(c.id)}">${first ? `<img src="${esc(first.image_url)}" alt="">` : ''}${esc(c.name)}</button>`;
+  }).join('');
+  $('categories').style.display = cats.length ? '' : 'none';
+}
+function render(){
+  const l = products.filter(p => (active==='all' || String(p.category_id)===active) && p.name.toLowerCase().includes(q));
+  $('listTitle').textContent = active==='all' ? 'Featured Products' : (cats.find(c => String(c.id)===active)?.name || 'Products');
+  $('grid').innerHTML = l.map(p => {
+    const sold = p.stock <= 0, off = p.old_price > p.price ? Math.round((1 - p.price / p.old_price) * 100) : 0;
+    const cs = list(p.colors).length, ss = list(p.sizes);
+    const meta = [ss.length ? ss.join(' / ') : '', cs ? cs + (cs > 1 ? ' colors' : ' color') : ''].filter(Boolean).join('  ·  ');
+    return `<article class="product">
+      <div class="photo" data-open="${esc(p.id)}">${safeUrl(p.image_url) ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">` : 'Photo coming soon'}
+        ${sold ? '<span class="tag sold">Sold out</span>' : off ? `<span class="tag">-${off}%</span>` : ''}
+        <button class="heart" data-heart="${esc(p.id)}" aria-label="Save ${esc(p.name)}">${wish.has(String(p.id)) ? '♥' : '♡'}</button>
+      </div>
+      <h3>${esc(p.name)}</h3>
+      ${meta ? `<p class="meta">${esc(meta)}</p>` : ''}
+      <p class="price">${tk(p.price)}${off ? `<span class="old">${tk(p.old_price)}</span>` : ''}</p>
+      <button class="add" data-open="${esc(p.id)}" ${sold ? 'disabled' : ''}>${sold ? 'Sold Out' : '🛒　Add to Cart'}</button>
+    </article>`;
+  }).join('');
+  $('msg').textContent = l.length ? '' : 'No products found.';
+}
+$('grid').addEventListener('click', e => {
+  const h = e.target.closest('[data-heart]');
+  if(h){ e.stopPropagation(); const id = h.dataset.heart; wish.has(id) ? wish.delete(id) : wish.add(id); try{ localStorage.setItem('avrix_wish', JSON.stringify([...wish])); }catch(x){} h.textContent = wish.has(id) ? '♥' : '♡'; return; }
+  const o = e.target.closest('[data-open]'); if(o && !o.disabled) openProduct(o.dataset.open);
+});
+$('categories').addEventListener('click', e => {
+  const b = e.target.closest('[data-cat]'); if(!b) return;
+  active = active === b.dataset.cat ? 'all' : b.dataset.cat; renderCats(); render();
+  $('products').scrollIntoView();
+});
+$('viewAll').onclick = () => { active = 'all'; q = ''; $('search').value = ''; renderCats(); render(); };
+$('search').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); render(); });
+$('searchBtn').onclick = () => { $('products').scrollIntoView(); setTimeout(() => $('search').focus(), 300); };
+$('menuBtn').onclick = () => $('links').classList.toggle('mobile-open');
+$('links').addEventListener('click', () => $('links').classList.remove('mobile-open'));
+$('subForm').addEventListener('submit', e => { e.preventDefault(); e.target.reset(); notify('Thanks for subscribing!'); });
+
+// ---------- product details ----------
+const pd = $('prodDlg'); let cur = null;
+function openProduct(id){
+  const p = byId(id); if(!p) return;
+  cur = {p, size: '', color: '', q: 1};
+  const cs = list(p.colors).map(swatch), ss = list(p.sizes);
+  if(cs.length === 1) cur.color = cs[0].name;
+  if(ss.length === 1) cur.size = ss[0];
+  const off = p.old_price > p.price;
+  $('prodBody').innerHTML = `<button class="x" data-close aria-label="Close">×</button>
+    <div class="pm"><div class="pimg">${safeUrl(p.image_url) ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}">` : 'Photo coming soon'}</div>
+    <div><h2>${esc(p.name)}</h2><div class="note">${esc(p.categories?.name)}</div>
+    <p class="price" style="margin:8px 0 0;font-size:20px">${tk(p.price)}${off ? `<span class="old">${tk(p.old_price)}</span>` : ''}</p>
+    ${p.description ? `<p class="desc">${esc(p.description)}</p>` : ''}
+    ${cs.length ? `<div class="opt"><b>Color: </b><span class="sel" id="selColor">${esc(cur.color || 'Select')}</span><div class="sw" id="sw">${cs.map(c => `<button data-color="${esc(c.name)}" style="background:${esc(c.css)}" title="${esc(c.name)}" aria-label="${esc(c.name)}" aria-pressed="${c.name===cur.color}"></button>`).join('')}</div></div>` : ''}
+    ${ss.length ? `<div class="opt"><b>Size: </b><span class="sel" id="selSize">${esc(cur.size || 'Select')}</span><div class="sz" id="sz">${ss.map(s => `<button data-size="${esc(s)}" aria-pressed="${s===cur.size}">${esc(s)}</button>`).join('')}</div></div>` : ''}
+    <div class="opt"><b>Quantity</b><div class="qty" style="margin-top:7px"><button data-q="-1" aria-label="Decrease">−</button><span id="pq">1</span><button data-q="1" aria-label="Increase">+</button><span class="note">${p.stock} in stock</span></div></div>
+    <div class="err" id="pErr" role="alert"></div>
+    <button class="btn full" id="pAdd" style="margin-top:14px">🛒　Add to Cart</button></div></div>`;
+  pd.showModal();
+}
+pd.addEventListener('click', e => {
+  if(e.target === pd || e.target.closest('[data-close]')){ pd.close(); return; }
+  const c = e.target.closest('[data-color]'), s = e.target.closest('[data-size]'), n = e.target.closest('[data-q]');
+  if(c){ cur.color = c.dataset.color; $('selColor').textContent = cur.color; $('sw').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === c)); }
+  if(s){ cur.size = s.dataset.size; $('selSize').textContent = cur.size; $('sz').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === s)); }
+  if(n){ cur.q = Math.max(1, Math.min(cur.p.stock, cur.q + Number(n.dataset.q))); $('pq').textContent = cur.q; }
+  if(e.target.id === 'pAdd'){
+    const p = cur.p, err = $('pErr');
+    if(list(p.colors).length && !cur.color){ err.textContent = 'Please select a color.'; return; }
+    if(list(p.sizes).length && !cur.size){ err.textContent = 'Please select a size.'; return; }
+    const have = cart.filter(l => String(l.id) === String(p.id)).reduce((a, l) => a + l.q, 0);
+    if(have + cur.q > p.stock){ err.textContent = 'Only ' + p.stock + ' in stock' + (have ? ' (' + have + ' already in your cart).' : '.'); return; }
+    const line = cart.find(l => String(l.id) === String(p.id) && l.size === cur.size && l.color === cur.color);
+    line ? line.q += cur.q : cart.push({id: p.id, size: cur.size, color: cur.color, q: cur.q});
+    saveCart(); pd.close(); notify('Added to cart successfully!');
+  }
+});
+
+// ---------- cart & order ----------
+const dlg = $('cartDlg'), cartBody = $('cartBody');
+function saveCart(){ try{ localStorage.setItem('avrix_cart2', JSON.stringify(cart)); }catch(e){} $('count').textContent = cart.reduce((a, l) => a + l.q, 0); }
+const lines = () => cart.map((l, i) => ({l, i, p: byId(l.id)})).filter(x => x.p);
+const subtotal = () => lines().reduce((a, {l, p}) => a + p.price * l.q, 0);
+const shipping = () => { const s = subtotal(); return (FREE_SHIPPING_OVER && s >= FREE_SHIPPING_OVER) || !s ? 0 : DELIVERY_FEE; };
+
+function renderCart(){
+  const ls = lines();
+  if(!ls.length){ cartBody.innerHTML = '<p class="msg">Your cart is empty. Add something you like!</p>'; return; }
+  const sub = subtotal(), ship = shipping();
+  cartBody.innerHTML = ls.map(({l, i, p}) => `<div class="row">
+    ${safeUrl(p.image_url) ? `<img class="thumb" src="${esc(p.image_url)}" alt="">` : '<div class="thumb"></div>'}
+    <div class="t"><strong>${esc(p.name)}</strong><small>${[l.color, l.size].filter(Boolean).map(esc).join(' / ') || '&nbsp;'}</small><small>${tk(p.price)}</small></div>
+    <div class="qty"><button data-dec="${i}" aria-label="Decrease">−</button><span>${l.q}</span><button data-inc="${i}" aria-label="Increase">+</button></div></div>`).join('') + `
+    <div class="tot" style="margin-top:10px"><span>Subtotal</span><span>${tk(sub)}</span></div>
+    <div class="tot"><span>Delivery</span><span>${ship ? tk(ship) : 'Free'}</span></div>
+    ${FREE_SHIPPING_OVER && sub < FREE_SHIPPING_OVER ? `<p class="note">Add ${tk(FREE_SHIPPING_OVER - sub)} more for free delivery.</p>` : ''}
+    <div class="tot big"><span>Total</span><span>${tk(sub + ship)}</span></div>
+    <p class="note">Payment: Cash on Delivery</p>
+    <label>Your name<input id="fName" autocomplete="name"></label>
+    <label>Mobile number<input id="fPhone" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></label>
+    <label>Full address<textarea id="fAddr" rows="3" autocomplete="street-address"></textarea></label>
+    <label>Note (optional)<input id="fNote"></label>
+    <div class="err" id="fErr" role="alert"></div>
+    <button class="btn full" id="placeBtn" style="margin-top:14px">Place Order</button>`;
+}
+$('openCart').onclick = () => { renderCart(); dlg.showModal(); };
+$('closeCart').onclick = () => dlg.close();
+dlg.addEventListener('click', e => { if(e.target === dlg) dlg.close(); });
+cartBody.addEventListener('click', async e => {
+  const inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]');
+  if(inc || dec){
+    const i = Number((inc || dec).dataset.inc ?? (inc || dec).dataset.dec), l = cart[i], p = byId(l.id);
+    const others = cart.filter((x, j) => j !== i && String(x.id) === String(l.id)).reduce((a, x) => a + x.q, 0);
+    l.q += inc ? 1 : -1;
+    if(l.q + others > p.stock) l.q = Math.max(0, p.stock - others);
+    if(l.q <= 0) cart.splice(i, 1);
+    saveCart(); renderCart(); return;
+  }
+  if(e.target.id === 'placeBtn') await placeOrder(e.target);
+});
+async function placeOrder(btn){
+  const name = $('fName').value.trim(), phone = $('fPhone').value.trim(), addr = $('fAddr').value.trim(), note = $('fNote').value.trim(), err = $('fErr');
+  if(!name || !addr){ err.textContent = 'Please enter your name and address.'; return; }
+  if(!/^01[3-9]\d{8}$/.test(phone)){ err.textContent = 'Enter a valid 11-digit mobile number (e.g. 01712345678).'; return; }
+  err.textContent = ''; btn.disabled = true; btn.textContent = 'Placing order…';
+  const items = lines().map(({l, p}) => ({id: p.id, name: p.name, price: p.price, qty: l.q, size: l.size || null, color: l.color || null}));
+  try{
+    const r = await fetch(SUPABASE_URL + '/rest/v1/orders', {method:'POST', headers:{apikey:SUPABASE_KEY, 'Content-Type':'application/json', Prefer:'return=minimal'},
+      body: JSON.stringify({customer_name: name, phone, address: addr, note: note || null, items, total: subtotal() + shipping()})});
+    if(!r.ok) throw new Error(r.status);
+    cart = []; saveCart();
+    cartBody.innerHTML = '<div style="padding:20px 0"><h3>Order placed. Thank you!</h3><p class="note">We will call you shortly to confirm your order.</p></div>';
+  }catch(ex){
+    err.textContent = 'Could not place the order. Please try again. (code: ' + ex.message + ')';
+    btn.disabled = false; btn.textContent = 'Place Order';
+  }
+}
+saveCart();
+
+(async () => {
+  if(SUPABASE_URL.startsWith('YOUR_')){ $('msg').textContent = 'Add your Supabase URL and key at the top of the script in index.html.'; return; }
+  try{
+    const [c, p] = await Promise.all([api('categories?select=id,name&order=id'), api('products?select=*,categories(name)&order=id.desc')]);
+    cats = c; products = p; renderCats(); render(); saveCart();
+  }catch(err){
+    $('msg').textContent = 'Could not load products. Check your Supabase URL, key and policies. (code: ' + err.message + ')';
+  }
+})();
+</script>
+</body>
+</html>
