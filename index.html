@@ -338,7 +338,7 @@ const pd = $('prodDlg'); let cur = null;
 function openProduct(id){
   const p = byId(id); if(!p) return;
   cur = {p, size: '', color: '', q: 1};
-  const cs = list(p.colors).map(swatch), ss = list(p.sizes);
+  const cs = list(p.colors || p.colours).map(swatch), ss = list(p.sizes);
   if(cs.length === 1) cur.color = cs[0].name;
   if(ss.length === 1) cur.size = ss[0];
   const off = p.old_price > p.price;
