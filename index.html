@@ -362,8 +362,8 @@ pd.addEventListener('click', e => {
   if(n){ cur.q = Math.max(1, Math.min(cur.p.stock, cur.q + Number(n.dataset.q))); $('pq').textContent = cur.q; }
   if(e.target.id === 'pAdd'){
     const p = cur.p, err = $('pErr');
-    if(list(p.colors).length && !cur.color){ err.textContent = 'Please select a color.'; return; }
-    if(list(p.sizes).length && !cur.size){ err.textContent = 'Please select a size.'; return; }
+    if(list(p.colors || p.colours).length && !cur.color){ err.textContent = 'Please select a color.'; return; }
+    if(list(p.sizes || p.size).length && !cur.size){ err.textContent = 'Please select a size.'; return; }
     const have = cart.filter(l => String(l.id) === String(p.id)).reduce((a, l) => a + l.q, 0);
     if(have + cur.q > p.stock){ err.textContent = 'Only ' + p.stock + ' in stock' + (have ? ' (' + have + ' already in your cart).' : '.'); return; }
     const line = cart.find(l => String(l.id) === String(p.id) && l.size === cur.size && l.color === cur.color);
